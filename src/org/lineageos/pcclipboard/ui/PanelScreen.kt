@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -57,6 +58,7 @@ import org.lineageos.pcclipboard.ClipEntry
 import org.lineageos.pcclipboard.ClipKind
 import org.lineageos.pcclipboard.HistoryStore
 import org.lineageos.pcclipboard.R
+import org.lineageos.pcui.scroll.desktopScroll
 
 /** Thumbnails are decoded about this wide, in pixels. */
 private const val THUMBNAIL_WIDTH = 720
@@ -194,9 +196,11 @@ private fun HistoryList(
     onCopy: (ClipEntry) -> Unit,
     onRemove: (Long) -> Unit,
 ) {
+    val listState = rememberLazyListState()
     LazyColumn(
+        state = listState,
         verticalArrangement = Arrangement.spacedBy(8.dp),
-        modifier = Modifier.heightIn(max = 560.dp).padding(top = 4.dp),
+        modifier = Modifier.heightIn(max = 560.dp).padding(top = 4.dp).desktopScroll(listState),
     ) {
         items(entries, key = { it.id }) { entry ->
             EntryCard(store, entry, cardColor, onCopy = { onCopy(entry) }, onRemove = { onRemove(entry.id) })
